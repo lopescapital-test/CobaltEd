@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lopes Capital × Cobalt Education — Capabilities Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-card: #f8f9fb;
+  --bg-card-hover: #f1f3f7;
+  --bg-elevated: #f0f2f6;
+  --border: #e2e5eb;
+  --border-strong: #cdd2db;
+  --text-primary: #1a1d23;
+  --text-secondary: #5a6270;
+  --text-muted: #8891a0;
+  --accent: #0891b2;
+  --accent-2: #2563eb;
+  --accent-3: #9333ea;
+  --gold: #d97706;
+  --warn-bg: #fef3c7;
+  --warn-border: #fbbf24;
+  --warn-ink: #92400e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Top Nav ─── */
+.topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.topnav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.topnav-brand span { color: var(--accent); }
+.topnav-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-list { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-list a {
+  font-size: 12px; color: var(--text-secondary); text-decoration: none;
+  padding: 6px 10px; border-radius: 6px; transition: all 0.2s;
+}
+.nav-list a:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+/* ─── Slide Layout ─── */
+.slide {
+  min-height: 100vh;
+  padding: 80px 60px 100px;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-bottom: 1px dashed var(--border);
+  position: relative;
+}
+.slide:last-of-type { border-bottom: none; }
+
+.slide-num {
+  position: absolute;
+  top: 40px; right: 60px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+h1.slide-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px; font-weight: 800;
+  letter-spacing: -1.5px; line-height: 1.05;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+h1.slide-title em { font-style: italic; color: var(--accent); }
+
+.lede {
+  font-size: 19px; color: var(--text-secondary);
+  max-width: 820px; margin-bottom: 50px;
+  line-height: 1.55;
+}
+
+h2.section-h {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  margin: 48px 0 20px;
+  letter-spacing: -0.3px;
+}
+
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+p { color: var(--text-secondary); font-size: 14px; line-height: 1.65; }
+p.body { color: var(--text-primary); font-size: 15px; }
+
+/* ─── Cards ─── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: all 0.25s ease;
+}
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 980px) {
+  .g3, .g4 { grid-template-columns: 1fr 1fr; }
+  .g2 { grid-template-columns: 1fr; }
+  .slide { padding: 60px 24px 80px; }
+  h1.slide-title { font-size: 38px; }
+}
+
+/* ─── Cover Slide ─── */
+.cover {
+  min-height: 92vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 80px 60px;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(8,145,178,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(217,119,6,0.04) 0%, transparent 55%),
+    var(--bg);
+}
+.cover-mark {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: var(--accent);
+  letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 28px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.cover-mark::before {
+  content: ''; width: 32px; height: 1px; background: var(--accent);
+}
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 8vw, 104px);
+  font-weight: 900;
+  line-height: 0.96; letter-spacing: -3px;
+  margin-bottom: 28px;
+  max-width: 1100px;
+}
+.cover h1 em { font-style: italic; color: var(--accent); font-weight: 800; }
+.cover-sub {
+  font-size: 22px; color: var(--text-secondary);
+  max-width: 720px; line-height: 1.5;
+  margin-bottom: 56px;
+  font-weight: 400;
+}
+.cover-meta {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  width: 100%; max-width: 900px;
+}
+.cover-meta-item { display: flex; flex-direction: column; }
+.cover-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text-muted);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.cover-meta-value {
+  font-size: 15px; color: var(--text-primary); font-weight: 600;
+}
+
+/* ─── Callout ─── */
+.callout {
+  background: linear-gradient(135deg, rgba(8,145,178,0.05), rgba(8,145,178,0.02));
+  border: 1px solid rgba(8,145,178,0.25);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-top: 24px;
+}
+.callout h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--accent);
+  margin-bottom: 6px;
+}
+.callout p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ─── Mockup container ─── */
+.mockup-frame {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 30px 80px -30px rgba(15,23,42,0.18), 0 0 0 1px rgba(15,23,42,0.04);
+}
+.mockup-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px;
+}
+.mockup-bar span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--border-strong);
+}
+.mockup-bar .url {
+  margin-left: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-muted);
+}
+
+/* ─── Before/After toggle ─── */
+.ba-toggle {
+  display: inline-flex;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+.ba-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  padding: 9px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ba-btn:hover { color: var(--text-primary); }
+.ba-btn.active {
+  background: var(--text-primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.15);
+}
+.ba-btn.active[data-state="after"] {
+  background: var(--accent);
+}
+
+/* ─── Compare frames (legacy, kept for fallback) ─── */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-top: 24px;
+}
+@media (max-width: 980px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+.compare-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.18em;
+  text-transform: uppercase; margin-bottom: 8px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.compare-label.before { color: var(--text-muted); }
+.compare-label.after { color: var(--accent); }
+.compare-label::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+}
+.compare-label.before::before { background: var(--text-muted); }
+.compare-label.after::before { background: var(--accent); }
+
+/* ─── Slack mock ─── */
+.slack-mock {
+  background: #1a1d29;
+  border-radius: 12px;
+  padding: 24px;
+  font-family: 'DM Sans', sans-serif;
+  color: #e8eaef;
+  margin-top: 16px;
+}
+.slack-channel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #8891a0;
+  letter-spacing: 0.1em; margin-bottom: 14px;
+}
+.slack-msg {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.slack-msg:first-of-type { border-top: none; }
+.slack-avatar {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px; flex-shrink: 0;
+}
+.slack-avatar.bot {
+  background: linear-gradient(135deg, var(--accent-3), var(--accent));
+}
+.slack-name {
+  font-weight: 700; font-size: 14px; color: #fff;
+  margin-bottom: 2px;
+}
+.slack-name .time {
+  font-weight: 400; font-size: 11px; color: #8891a0; margin-left: 8px;
+}
+.slack-text { font-size: 13.5px; color: #d4d8e0; line-height: 1.55; }
+.slack-text code {
+  background: rgba(255,255,255,0.08);
+  padding: 1px 6px; border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; color: #ffd07a;
+}
+
+/* ─── Reveal anim ─── */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+
+/* ─── Footer ─── */
+footer {
+  padding: 60px 60px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  text-align: center;
+}
+footer .brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 800;
+  margin-bottom: 8px;
+}
+footer p { font-size: 13px; color: var(--text-muted); }
+
+/* ─── Pill ─── */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; color: var(--text-secondary);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* ─── Open-live button ─── */
+.btn-live {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: var(--text-primary); color: white;
+  text-decoration: none; border-radius: 8px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+  transition: all 0.2s;
+}
+.btn-live:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ─── Top Nav ─── -->
+<nav class="topnav" id="nav">
+  <div class="topnav-brand">Lopes <span>Capital</span></div>
+  <div class="nav-list">
+    <a href="#cover">Cover</a>
+    <a href="#s1">Dashboards</a>
+    <a href="#s2">Site Bot</a>
+    <a href="#s3">Premium Sites</a>
+    <a href="#s4">Together</a>
+  </div>
+  <div class="topnav-meta">Cobalt Education · Capabilities</div>
+</nav>
+
+<!-- ─── COVER ─── -->
+<section class="cover" id="cover">
+  <div class="cover-mark">Lopes Capital × Cobalt Education</div>
+  <h1>Built once. Deployed across <em>every school</em> in your network.</h1>
+  <p class="cover-sub">A capabilities overview — three production-ready tools we'd extend to Cobalt's diocesan and private school clients: a marketing performance dashboard, a Slack-driven website editor, and bespoke website design.</p>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Prepared For</div>
+      <div class="cover-meta-value">Cobalt Education</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Prepared By</div>
+      <div class="cover-meta-value">Lopes Capital</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Format</div>
+      <div class="cover-meta-value">Capabilities Overview</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Date</div>
+      <div class="cover-meta-value">April 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 01 DASHBOARD ─── -->
+<section class="slide" id="s1">
+  <div class="slide-num">01 / 04</div>
+  <div class="eyebrow reveal d1">Capability 01 — Dashboards</div>
+  <h1 class="slide-title reveal d2">30 schools. 30 plans. <em>One operating picture.</em></h1>
+  <p class="lede reveal d3">Cobalt expects 30 schools by year-end, each with its own marketing and enrollment plan. The job we'd take on: track every plan's budget and daily effectiveness, lead cost by location, predicted enrollment growth, and a clean weekly report rolled up from each school. One dashboard that gives Cobalt the network view, each diocese the rollup, and each head of school the line items they care about.</p>
+
+  <h2 class="section-h">What this dashboard would track</h2>
+  <div class="grid g3 reveal d3">
+    <div class="card">
+      <h3>Plan vs. actual — daily</h3>
+      <p>Every school's marketing and enrollment plan as the baseline. Daily spend, daily leads, daily applications — measured against the plan, not against last year. Variance flagged automatically.</p>
+    </div>
+    <div class="card">
+      <h3>Lead cost by location</h3>
+      <p>Cost per lead and cost per enrollment broken out by school, by zip code, by campaign. Where dollars convert. Where they don't. Where to reallocate before the next billing cycle.</p>
+    </div>
+    <div class="card">
+      <h3>Enrollment growth predictions</h3>
+      <p>Forecast model trained on each school's pipeline shape — inquiry-to-tour, tour-to-application, application-to-enrollment. Updated weekly. Tells you in October whether the August enrollment number is realistic.</p>
+    </div>
+  </div>
+
+  <h2 class="section-h">Weekly reports — automated</h2>
+  <p style="font-size: 14px; max-width: 800px;">Every Monday morning each school gets a one-page report — their week's spend, leads, applications, plan variance, and what to do next. Cobalt gets the network rollup the same morning. No school-by-school chasing for numbers, no formatting cleanup, no inconsistent definitions.</p>
+
+  <h2 class="section-h">Live build — explore it now</h2>
+  <p style="font-size: 14px; max-width: 800px; margin-bottom: 24px;">This is the actual dashboard we operate today. Same charting, filtering, and comparison engine — we'd retool the data model, KPI definitions, and visual identity for each diocese. <strong>The whole point of showing you this:</strong> we already have it built. Cobalt's clients aren't waiting on a roadmap.</p>
+
+  <div class="reveal d4" style="margin-top: 12px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;">Live Build</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text-primary);">Performance Dashboard — Reference Build</div>
+      </div>
+      <a href="https://influencer-dashboard1.vercel.app/compare" target="_blank" rel="noopener" class="btn-live">
+        Open Live Dashboard <span style="font-size: 14px;">→</span>
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url">influencer-dashboard1.vercel.app/compare</div>
+      </div>
+      <iframe
+        src="https://influencer-dashboard1.vercel.app/compare"
+        style="width: 100%; height: 720px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="Performance Dashboard — Reference Build"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the dashboard doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live Dashboard</strong> above — some browsers block third-party embedding.</p>
+  </div>
+
+  <h2 class="section-h">Customized for Cobalt — early concept</h2>
+  <p style="font-size: 14px; max-width: 800px; margin-bottom: 24px;">Same engine, retooled for the school network. This is a working concept built specifically for Cobalt — school-by-school plan tracking, lead cost by location, enrollment forecasts, and the weekly report rollup. Live link below.</p>
+
+  <div class="reveal d4" style="margin-top: 12px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;">Cobalt Concept Build</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text-primary);">Cobalt Education — Network Dashboard</div>
+      </div>
+      <a href="https://cobalted-pitch.vercel.app/" target="_blank" rel="noopener" class="btn-live">
+        Open Live Concept <span style="font-size: 14px;">→</span>
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url">cobalted-pitch.vercel.app</div>
+      </div>
+      <iframe
+        src="https://cobalted-pitch.vercel.app/"
+        style="width: 100%; height: 720px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="Cobalt Education — Network Dashboard Concept"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the concept doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live Concept</strong> above.</p>
+  </div>
+
+  <div class="callout">
+    <h4>What we'd need from Cobalt to deploy this</h4>
+    <p>The 30 plan documents in whatever format they live in today, read access to each school's ad accounts and admissions data, and one working session to lock down KPI definitions across the network. We handle ingestion, modeling, the dashboard, and the weekly report engine.</p>
+  </div>
+</section>
+
+<!-- ─── 02 SITE BOT ─── -->
+<section class="slide" id="s2">
+  <div class="slide-num">02 / 04</div>
+  <div class="eyebrow reveal d1">Capability 02 — Site Bot</div>
+  <h1 class="slide-title reveal d2">School admins update their site by <em>typing in Slack.</em></h1>
+  <p class="lede reveal d3">Most private schools update their website on a quarterly cadence — not because they want to, but because every change goes through a developer or an agency. We built a Slack bot that listens for natural-language requests and pushes the changes live. Below is a real before-and-after from James Spencer, CEO of Thinking Christian, who uses the bot daily.</p>
+
+  <h2 class="section-h">How it works in three messages</h2>
+  <div class="reveal d3 slack-mock">
+    <div class="slack-channel"># thinking-christian-site</div>
+
+    <div class="slack-msg">
+      <div class="slack-avatar">JS</div>
+      <div>
+        <div class="slack-name">James Spencer <span class="time">9:42 AM</span></div>
+        <div class="slack-text">Update the homepage hero. New headline: "Forming the next generation of Christian thinkers." Swap the photo to the one I dropped in #site-assets yesterday.</div>
+      </div>
+    </div>
+
+    <div class="slack-msg">
+      <div class="slack-avatar bot">🤖</div>
+      <div>
+        <div class="slack-name">SiteBot <span class="time">9:42 AM</span></div>
+        <div class="slack-text">On it. Updating <code>/home</code> hero — new H1 + swapping image to <code>jspencer-fall.jpg</code>. Preview in 30 seconds, live on approval.</div>
+      </div>
+    </div>
+
+    <div class="slack-msg">
+      <div class="slack-avatar bot">🤖</div>
+      <div>
+        <div class="slack-name">SiteBot <span class="time">9:43 AM</span></div>
+        <div class="slack-text">✅ Live at thinkingchristian.com. Reply <code>revert</code> to roll back, or <code>looks good</code> to confirm.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-h">Before &amp; after — toggle to see what the bot just shipped</h2>
+  <p style="font-size: 14px; max-width: 800px; margin-bottom: 16px;">Same site, same admin. Click <strong>Before</strong> to see the previous version, click <strong>After</strong> to see what James pushed via the Slack bot — no developer involved.</p>
+
+  <div class="reveal d4">
+    <!-- Toggle + URL bar -->
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div class="ba-toggle" role="tablist" aria-label="Before / After toggle">
+        <button class="ba-btn active" data-state="before" id="ba-before" role="tab" aria-selected="true">Before</button>
+        <button class="ba-btn" data-state="after" id="ba-after" role="tab" aria-selected="false">After (via bot)</button>
+      </div>
+      <a id="ba-open" href="https://build-ecru-mu.vercel.app/james" target="_blank" rel="noopener" class="btn-live">
+        Open Live →
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url" id="ba-url">build-ecru-mu.vercel.app/james</div>
+      </div>
+      <iframe
+        id="ba-iframe"
+        src="https://build-ecru-mu.vercel.app/james"
+        style="width: 100%; height: 640px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="Thinking Christian — Before/After"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the site doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live</strong> above — some browsers block third-party embedding.</p>
+  </div>
+
+  <h2 class="section-h">Why this matters for Cobalt's schools</h2>
+  <div class="grid g3 reveal d4">
+    <div class="card">
+      <h3>Announcements at the speed of email</h3>
+      <p>Snow day banners, fundraising updates, event RSVPs, sports scores — anything that lives on the site can ship in seconds, not days.</p>
+    </div>
+    <div class="card">
+      <h3>Brand refresh without a redesign</h3>
+      <p>Diocese rebrands? Push the new colors, fonts, and logos to every school site at once via the bot. No agency rebuild cycle.</p>
+    </div>
+    <div class="card">
+      <h3>One subscription, every school</h3>
+      <p>Cobalt resells the bot as a managed service across the diocese. Each school gets their own channel, their own permissions, the same engine underneath.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 03 PREMIUM SITES ─── -->
+<section class="slide" id="s3">
+  <div class="slide-num">03 / 04</div>
+  <div class="eyebrow reveal d1">Capability 03 — Premium Sites</div>
+  <h1 class="slide-title reveal d2">When a school wants the <em>flagship</em> rebuild.</h1>
+  <p class="lede reveal d3">The Slack bot is for ongoing maintenance. For a complete redesign — the kind a flagship diocese school commissions every five to seven years — we deliver fully bespoke builds. Below are three recent production sites: a healthcare client, a financial services platform, and an education-focused civic project. Different audiences, same craft. Schools get the same level of design and engineering, retargeted to prospective parents, donors, and alumni.</p>
+
+  <h2 class="section-h">Recent work — site 01</h2>
+  <div class="reveal d3" style="margin-top: 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;">Production Site · Healthcare</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text-primary);">NeuroSage Hub</div>
+      </div>
+      <a href="https://neurosage-hub.vercel.app/" target="_blank" rel="noopener" class="btn-live">
+        Open Live Site <span style="font-size: 14px;">→</span>
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url">neurosage-hub.vercel.app</div>
+      </div>
+      <iframe
+        src="https://neurosage-hub.vercel.app/"
+        style="width: 100%; height: 720px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="NeuroSage Hub — Bespoke Build"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the site doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live Site</strong> above.</p>
+  </div>
+
+  <h2 class="section-h">Recent work — site 02</h2>
+  <div class="reveal d3" style="margin-top: 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;">Production Site · Financial Services</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text-primary);">American Dividend Hub</div>
+      </div>
+      <a href="https://american-dividend-hub.vercel.app/" target="_blank" rel="noopener" class="btn-live">
+        Open Live Site <span style="font-size: 14px;">→</span>
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url">american-dividend-hub.vercel.app</div>
+      </div>
+      <iframe
+        src="https://american-dividend-hub.vercel.app/"
+        style="width: 100%; height: 720px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="American Dividend Hub — Bespoke Build"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the site doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live Site</strong> above.</p>
+  </div>
+
+  <h2 class="section-h">Recent work — site 03</h2>
+  <div class="reveal d3" style="margin-top: 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;">Production Site · Education</div>
+        <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text-primary);">American Ambition</div>
+      </div>
+      <a href="https://american-ambition.vercel.app/edu" target="_blank" rel="noopener" class="btn-live">
+        Open Live Site <span style="font-size: 14px;">→</span>
+      </a>
+    </div>
+
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <span></span><span></span><span></span>
+        <div class="url">american-ambition.vercel.app/edu</div>
+      </div>
+      <iframe
+        src="https://american-ambition.vercel.app/edu"
+        style="width: 100%; height: 720px; border: 0; border-radius: 6px; background: white; display: block;"
+        title="American Ambition — Bespoke Build"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+      </iframe>
+    </div>
+
+    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic;">If the site doesn't load inline, click <strong style="color: var(--text-secondary);">Open Live Site</strong> above.</p>
+  </div>
+
+  <h2 class="section-h">What translates directly to schools</h2>
+  <div class="grid g3 reveal d4">
+    <div class="card">
+      <h3>Admissions storytelling</h3>
+      <p>Every school site has the same job these do: convert a curious visitor into a booked tour. Hero, proof, mission, CTA — built to convert.</p>
+    </div>
+    <div class="card">
+      <h3>Modular content system</h3>
+      <p>Faculty bios, academic programs, athletics, alumni news — each as a reusable block. Add a teacher or sports team in minutes, not a contract change.</p>
+    </div>
+    <div class="card">
+      <h3>Performance &amp; SEO baked in</h3>
+      <p>Sub-second load, mobile-first, schema markup for events and faculty, accessibility-compliant. The basics public schools' sites usually get wrong.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>How this fits Cobalt's offering</h4>
+    <p>Most schools don't need a flagship rebuild every year — but every diocese has two or three flagship campuses where it's worth doing right. Cobalt sells the engagement, scopes it with the head of school, and we deliver the build under your brand or as a co-branded engagement.</p>
+  </div>
+</section>
+
+<!-- ─── 04 TOGETHER ─── -->
+<section class="slide" id="s4">
+  <div class="slide-num">04 / 04</div>
+  <div class="eyebrow reveal d1">What's Next</div>
+  <h1 class="slide-title reveal d2">Three tools. <em>One partner.</em> Every school in your network.</h1>
+  <p class="lede reveal d3">Cobalt's edge is the relationships — the dioceses, the heads of school, the recruiting expertise. Our edge is shipping production software fast and operating it. Together that's a service portfolio almost no one else in the K–12 private school space can offer.</p>
+
+  <h2 class="section-h">Suggested first step</h2>
+  <div class="grid g3 reveal d3">
+    <div class="card">
+      <div class="pill" style="margin-bottom: 12px;">Step 01</div>
+      <h3>Pick a pilot diocese</h3>
+      <p>Ideally one where Cobalt already has trust and where the schools have enough marketing spend to make the dashboard ROI obvious in 60 days.</p>
+    </div>
+    <div class="card">
+      <div class="pill" style="margin-bottom: 12px;">Step 02</div>
+      <h3>Stand up the dashboard</h3>
+      <p>We retool the existing build with the diocese's data, KPIs, and brand. Live for the school heads in two weeks. Cobalt presents the rollup.</p>
+    </div>
+    <div class="card">
+      <div class="pill" style="margin-bottom: 12px;">Step 03</div>
+      <h3>Layer in the bot &amp; flagship sites</h3>
+      <p>Once the dashboard proves out, we extend the same diocese with the Slack site bot for routine updates and a flagship rebuild for one anchor school.</p>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 40px;">
+    <h4>What we need from you to move forward</h4>
+    <p>Intro to one diocese willing to pilot, and a working session with the Cobalt team to map your existing data sources. We can have a customized dashboard demo in front of a head of school within three weeks of the green light.</p>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="brand">Lopes <span style="color: var(--accent);">Capital</span></div>
+  <p>Capabilities overview prepared for Cobalt Education · April 2026</p>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Auto-add reveal to common elements
+// Before/After toggle
+(function () {
+  const beforeBtn = document.getElementById('ba-before');
+  const afterBtn = document.getElementById('ba-after');
+  const iframe = document.getElementById('ba-iframe');
+  const urlEl = document.getElementById('ba-url');
+  const openBtn = document.getElementById('ba-open');
+  if (!beforeBtn || !afterBtn || !iframe) return;
+
+  const states = {
+    before: { url: 'https://build-ecru-mu.vercel.app/james', label: 'build-ecru-mu.vercel.app/james' },
+    after:  { url: 'https://tc-website-two.vercel.app/james', label: 'tc-website-two.vercel.app/james' }
+  };
+
+  function set(state) {
+    iframe.src = states[state].url;
+    urlEl.textContent = states[state].label;
+    openBtn.href = states[state].url;
+    [beforeBtn, afterBtn].forEach(b => {
+      const isActive = b.dataset.state === state;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive);
+    });
+  }
+
+  beforeBtn.addEventListener('click', () => set('before'));
+  afterBtn.addEventListener('click', () => set('after'));
+})();
+</script>
+
+</body>
+</html>
